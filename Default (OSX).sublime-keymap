@@ -1,0 +1,6 @@
+[
+  { "keys": ["super+shift+e"], "command": "sage_explain" },
+  { "keys": ["super+shift+r"], "command": "sage_refactor" },
+  { "keys": ["super+shift+t"], "command": "sage_generate_tests" },
+  { "keys": ["super+shift+s"], "command": "sage_open_panel" }
+]

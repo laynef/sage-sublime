@@ -1,0 +1,10 @@
+{
+  // Override model (blank = read from ~/.sage/config.json)
+  "model": "",
+
+  // Lines of surrounding context to include in code actions
+  "context_lines": 50,
+
+  // Explicit path to sage binary (blank = auto-discover)
+  "binary": ""
+}
