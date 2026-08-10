@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/laynef/localkeep-sublime/main/lk-icon.png" width="96" alt="Local Keep AI" />
+</p>
+
 # Local Keep AI for Sublime Text
 
 Local-first AI coding assistant for Sublime Text 4 — 1,000+ free models, no API key
