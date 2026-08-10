@@ -1,6 +1,6 @@
 # Local Keep AI for Sublime Text
 
-Local-first AI coding assistant for Sublime Text 4 — 200+ free models, no API key
+Local-first AI coding assistant for Sublime Text 4 — 1,000+ free models, no API key
 required.
 
 ## Install
