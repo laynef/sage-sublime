@@ -1,6 +1,6 @@
 [
-  { "keys": ["ctrl+shift+e"], "command": "sage_explain" },
-  { "keys": ["ctrl+shift+r"], "command": "sage_refactor" },
-  { "keys": ["ctrl+shift+t"], "command": "sage_generate_tests" },
-  { "keys": ["ctrl+shift+s"], "command": "sage_open_panel" }
+  { "keys": ["ctrl+shift+e"], "command": "lk_explain" },
+  { "keys": ["ctrl+shift+r"], "command": "lk_refactor" },
+  { "keys": ["ctrl+shift+t"], "command": "lk_generate_tests" },
+  { "keys": ["ctrl+shift+s"], "command": "lk_open_panel" }
 ]

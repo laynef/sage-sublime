@@ -1,4 +1,4 @@
-"""Sage CLI subprocess client for Sublime Text."""
+"""Local Keep AI CLI subprocess client for Sublime Text."""
 import json
 import os
 import shutil
@@ -20,7 +20,7 @@ def find_binary():
         if shutil.which(p):
             return p
     raise RuntimeError(
-        "sage not found.\nInstall: pip install sage-ai-cli && sage login"
+        "sage not found.\nInstall: pip install local-keep-ai-cli && sage login"
     )
 
 
@@ -50,7 +50,7 @@ def run_async(args, cwd, on_chunk, on_done=None):
             if on_done:
                 on_done(proc.returncode)
         except FileNotFoundError:
-            on_chunk("Error: sage binary not found. Install: pip install sage-ai-cli")
+            on_chunk("Error: sage binary not found. Install: pip install local-keep-ai-cli")
             if on_done:
                 on_done(-1)
         except Exception as e:

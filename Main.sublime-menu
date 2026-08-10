@@ -1,18 +1,18 @@
 [
   {
-    "caption": "Sage AI",
+    "caption": "Local Keep AI",
     "mnemonic": "A",
-    "id": "sage_ai",
+    "id": "local_keep_ai",
     "children": [
-      { "caption": "Explain Selection",       "command": "sage_explain" },
-      { "caption": "Refactor Selection",      "command": "sage_refactor" },
-      { "caption": "Generate Tests for File", "command": "sage_generate_tests" },
+      { "caption": "Explain Selection",       "command": "lk_explain" },
+      { "caption": "Refactor Selection",      "command": "lk_refactor" },
+      { "caption": "Generate Tests for File", "command": "lk_generate_tests" },
       { "caption": "-" },
-      { "caption": "Generate Commit Message", "command": "sage_commit_message" },
-      { "caption": "Run Agentic Task...",     "command": "sage_run_task" },
-      { "caption": "List / Switch Models",   "command": "sage_list_models" },
+      { "caption": "Generate Commit Message", "command": "lk_commit_message" },
+      { "caption": "Run Agentic Task...",     "command": "lk_run_task" },
+      { "caption": "List / Switch Models",   "command": "lk_list_models" },
       { "caption": "-" },
-      { "caption": "Open Output Panel",       "command": "sage_open_panel" }
+      { "caption": "Open Output Panel",       "command": "lk_open_panel" }
     ]
   }
 ]
