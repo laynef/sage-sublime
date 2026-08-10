@@ -1,18 +1,58 @@
 [
   {
-    "caption": "Local Keep AI",
-    "mnemonic": "A",
-    "id": "local_keep_ai",
+    "caption": "Tools",
+    "id": "tools",
     "children": [
-      { "caption": "Explain Selection",       "command": "lk_explain" },
-      { "caption": "Refactor Selection",      "command": "lk_refactor" },
-      { "caption": "Generate Tests for File", "command": "lk_generate_tests" },
-      { "caption": "-" },
-      { "caption": "Generate Commit Message", "command": "lk_commit_message" },
-      { "caption": "Run Agentic Task...",     "command": "lk_run_task" },
-      { "caption": "List / Switch Models",   "command": "lk_list_models" },
-      { "caption": "-" },
-      { "caption": "Open Output Panel",       "command": "lk_open_panel" }
+      {
+        "caption": "Local Keep AI",
+        "id": "local_keep_ai",
+        "children": [
+          { "caption": "Explain Selection",       "command": "lk_explain" },
+          { "caption": "Refactor Selection",      "command": "lk_refactor" },
+          { "caption": "Generate Tests for File", "command": "lk_generate_tests" },
+          { "caption": "-" },
+          { "caption": "Generate Commit Message", "command": "lk_commit_message" },
+          { "caption": "Run Agentic Task...",     "command": "lk_run_task" },
+          { "caption": "List / Switch Models",    "command": "lk_list_models" },
+          { "caption": "-" },
+          { "caption": "Open Output Panel",       "command": "lk_open_panel" }
+        ]
+      }
+    ]
+  },
+  {
+    "caption": "Preferences",
+    "mnemonic": "n",
+    "id": "preferences",
+    "children": [
+      {
+        "caption": "Package Settings",
+        "mnemonic": "P",
+        "id": "package-settings",
+        "children": [
+          {
+            "caption": "Local Keep AI",
+            "children": [
+              {
+                "caption": "Settings",
+                "command": "edit_settings",
+                "args": {
+                  "base_file": "${packages}/LocalKeepAI/Local Keep AI.sublime-settings",
+                  "default": "{\n\t$0\n}\n"
+                }
+              },
+              {
+                "caption": "Key Bindings",
+                "command": "edit_settings",
+                "args": {
+                  "base_file": "${packages}/LocalKeepAI/Default ($platform).sublime-keymap",
+                  "default": "[\n\t$0\n]\n"
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   }
 ]

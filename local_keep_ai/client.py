@@ -6,12 +6,20 @@ import subprocess
 import threading
 from pathlib import Path
 
+# `lk` is the command the CLI installs; `localkeep` and `sage` are the aliases
+# it also ships, so older installs keep working. Sublime Text is usually
+# launched from the Dock rather than a shell, so PATH alone is not enough —
+# probe the common install directories too.
 CANDIDATES = [
-    "sage",
-    str(Path.home() / ".local" / "bin" / "sage"),
-    str(Path.home() / ".pyenv" / "shims" / "sage"),
-    "/opt/homebrew/bin/sage",
-    "/usr/local/bin/sage",
+    candidate
+    for name in ("lk", "localkeep", "sage")
+    for candidate in (
+        name,
+        str(Path.home() / ".local" / "bin" / name),
+        str(Path.home() / ".pyenv" / "shims" / name),
+        "/opt/homebrew/bin/" + name,
+        "/usr/local/bin/" + name,
+    )
 ]
 
 
@@ -20,7 +28,9 @@ def find_binary():
         if shutil.which(p):
             return p
     raise RuntimeError(
-        "sage not found.\nInstall: pip install local-keep-ai-cli && sage login"
+        "Local Keep AI CLI not found.\n"
+        "Install: pip install local-keep-ai-cli && lk login\n"
+        'Or set "binary" in Preferences → Package Settings → Local Keep AI → Settings.'
     )
 
 
@@ -50,7 +60,7 @@ def run_async(args, cwd, on_chunk, on_done=None):
             if on_done:
                 on_done(proc.returncode)
         except FileNotFoundError:
-            on_chunk("Error: sage binary not found. Install: pip install local-keep-ai-cli")
+            on_chunk("Error: lk binary not found. Install: pip install local-keep-ai-cli && lk login")
             if on_done:
                 on_done(-1)
         except Exception as e:

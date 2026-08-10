@@ -1,0 +1,6 @@
+# Package Control installs the GitHub zipball of the tag, which honors
+# export-ignore. Anything that is not needed at runtime stays out of the
+# package a user installs.
+lk-icon.png     export-ignore
+.gitattributes  export-ignore
+.gitignore      export-ignore

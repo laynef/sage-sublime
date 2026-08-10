@@ -1,9 +1,26 @@
 [
-  { "caption": "Sage: Explain Selection",       "command": "lk_explain" },
-  { "caption": "Sage: Refactor Selection",      "command": "lk_refactor" },
-  { "caption": "Sage: Generate Tests for File", "command": "lk_generate_tests" },
-  { "caption": "Sage: Generate Commit Message", "command": "lk_commit_message" },
-  { "caption": "Sage: Run Agentic Task...",     "command": "lk_run_task" },
-  { "caption": "Sage: List / Switch Models",   "command": "lk_list_models" },
-  { "caption": "Sage: Open Output Panel",       "command": "lk_open_panel" }
+  { "caption": "Local Keep AI: Explain Selection",         "command": "lk_explain" },
+  { "caption": "Local Keep AI: Refactor Selection",        "command": "lk_refactor" },
+  { "caption": "Local Keep AI: Generate Tests for File",   "command": "lk_generate_tests" },
+  { "caption": "Local Keep AI: Generate Commit Message",   "command": "lk_commit_message" },
+  { "caption": "Local Keep AI: Run Agentic Task...",       "command": "lk_run_task" },
+  { "caption": "Local Keep AI: List / Switch Models",      "command": "lk_list_models" },
+  { "caption": "Local Keep AI: Open Output Panel",         "command": "lk_open_panel" },
+
+  {
+    "caption": "Preferences: Local Keep AI Settings",
+    "command": "edit_settings",
+    "args": {
+      "base_file": "${packages}/LocalKeepAI/Local Keep AI.sublime-settings",
+      "default": "{\n\t$0\n}\n"
+    }
+  },
+  {
+    "caption": "Preferences: Local Keep AI Key Bindings",
+    "command": "edit_settings",
+    "args": {
+      "base_file": "${packages}/LocalKeepAI/Default ($platform).sublime-keymap",
+      "default": "[\n\t$0\n]\n"
+    }
+  }
 ]

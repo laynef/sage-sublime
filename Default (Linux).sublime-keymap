@@ -1,6 +1,12 @@
-[
-  { "keys": ["ctrl+shift+e"], "command": "lk_explain" },
-  { "keys": ["ctrl+shift+r"], "command": "lk_refactor" },
-  { "keys": ["ctrl+shift+t"], "command": "lk_generate_tests" },
-  { "keys": ["ctrl+shift+s"], "command": "lk_open_panel" }
-]
+// Local Keep AI ships NO active key bindings on purpose — every key it could
+// claim is one another package may already use. Copy any of the suggestions
+// below into your own key bindings (Preferences → Package Settings →
+// Local Keep AI → Key Bindings) to enable them.
+//
+// [
+//   { "keys": ["ctrl+shift+e"], "command": "lk_explain" },
+//   { "keys": ["ctrl+shift+r"], "command": "lk_refactor" },
+//   { "keys": ["ctrl+shift+t"], "command": "lk_generate_tests" },
+//   { "keys": ["ctrl+shift+l"], "command": "lk_open_panel" }
+// ]
+[]
