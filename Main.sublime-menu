@@ -31,13 +31,13 @@
         "id": "package-settings",
         "children": [
           {
-            "caption": "Local Keep AI",
+            "caption": "LocalKeepAI",
             "children": [
               {
                 "caption": "Settings",
                 "command": "edit_settings",
                 "args": {
-                  "base_file": "${packages}/LocalKeepAI/Local Keep AI.sublime-settings",
+                  "base_file": "${packages}/LocalKeepAI/LocalKeepAI.sublime-settings",
                   "default": "{\n\t$0\n}\n"
                 }
               },

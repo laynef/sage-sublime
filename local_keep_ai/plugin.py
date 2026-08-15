@@ -7,8 +7,8 @@ _settings = None
 
 def plugin_loaded():
     global _settings
-    _settings = sublime.load_settings("Local Keep AI.sublime-settings")
+    _settings = sublime.load_settings("LocalKeepAI.sublime-settings")
 
 
 def get_settings():
-    return _settings or sublime.load_settings("Local Keep AI.sublime-settings")
+    return _settings or sublime.load_settings("LocalKeepAI.sublime-settings")

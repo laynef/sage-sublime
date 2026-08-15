@@ -90,12 +90,13 @@ class LkCommitMessageCommand(sublime_plugin.WindowCommand):
         try:
             diff = subprocess.run(
                 ["git", "diff", "--staged"], cwd=cwd,
-                capture_output=True, text=True, timeout=5
+                capture_output=True, text=True, timeout=5,
+                **client.no_window_kwargs()
             ).stdout
         except Exception:
             diff = ""
         if not diff.strip():
-            sublime.meslk_dialog("Local Keep AI: No staged changes. Run git add first.")
+            sublime.message_dialog("Local Keep AI: No staged changes. Run git add first.")
             return
         model = client.read_default_model()
         panel = _show_panel(self.window)
@@ -127,14 +128,15 @@ class LkListModelsCommand(sublime_plugin.WindowCommand):
         try:
             binary = client.find_binary()
             out = subprocess.run([binary, "models", "--all"], capture_output=True,
-                                 text=True, timeout=15).stdout
+                                 text=True, timeout=15,
+                                 **client.no_window_kwargs()).stdout
         except Exception as e:
-            sublime.meslk_dialog(f"Local Keep AI: {e}")
+            sublime.message_dialog(f"Local Keep AI: {e}")
             return
         panel = _show_panel(self.window)
         _panel_write(panel, "=== Available Local Keep AI Models ===")
         _panel_write(panel, out)
-        _panel_write(panel, "=== Use: sage config set default_model <model> ===")
+        _panel_write(panel, "=== Use: lk config set default_model <model> ===")
 
 
 class LkOpenPanelCommand(sublime_plugin.WindowCommand):

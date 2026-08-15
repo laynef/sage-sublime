@@ -1,0 +1,17 @@
+// Suggested key bindings for LocalKeepAI.
+//
+// Sublime Text does not load this file — only "Default.sublime-keymap" and
+// "Default (<Platform>).sublime-keymap" are read — so these are left
+// uncommented for easy copy/paste. Nothing here is active until you copy it.
+//
+// To use them: Preferences → Package Settings → LocalKeepAI → Key Bindings
+// (also in the Command Palette as "Preferences: LocalKeepAI Key Bindings"),
+// then paste whichever lines you want into your own keymap on the right.
+//
+// On macOS, use "super" in place of "ctrl".
+[
+  { "keys": ["ctrl+shift+e"], "command": "lk_explain" },
+  { "keys": ["ctrl+shift+r"], "command": "lk_refactor" },
+  { "keys": ["ctrl+shift+t"], "command": "lk_generate_tests" },
+  { "keys": ["ctrl+shift+l"], "command": "lk_open_panel" }
+]

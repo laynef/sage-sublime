@@ -8,15 +8,15 @@
   { "caption": "Local Keep AI: Open Output Panel",         "command": "lk_open_panel" },
 
   {
-    "caption": "Preferences: Local Keep AI Settings",
+    "caption": "Preferences: LocalKeepAI Settings",
     "command": "edit_settings",
     "args": {
-      "base_file": "${packages}/LocalKeepAI/Local Keep AI.sublime-settings",
+      "base_file": "${packages}/LocalKeepAI/LocalKeepAI.sublime-settings",
       "default": "{\n\t$0\n}\n"
     }
   },
   {
-    "caption": "Preferences: Local Keep AI Key Bindings",
+    "caption": "Preferences: LocalKeepAI Key Bindings",
     "command": "edit_settings",
     "args": {
       "base_file": "${packages}/LocalKeepAI/Default ($platform).sublime-keymap",

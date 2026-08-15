@@ -73,12 +73,12 @@ All seven live in the Command Palette (`cmd+shift+P` / `ctrl+shift+P`) under
 ## Key bindings
 
 **None are shipped.** Every chord this package might claim is one another
-package may already own, so the platform keymaps contain commented-out
-suggestions and nothing else.
+package may already own, so the platform keymaps are empty.
 
-To enable them, open **Preferences → Package Settings → Local Keep AI → Key
-Bindings** (also in the Command Palette) — it opens the defaults beside your own
-keymap — and copy across whichever you want:
+Suggestions live in `Example.sublime-keymap`, which Sublime Text never loads.
+Open **Preferences → Package Settings → LocalKeepAI → Key Bindings** (also in
+the Command Palette) — it opens the defaults beside your own keymap — and copy
+across whichever you want:
 
 ```jsonc
 [
@@ -93,7 +93,7 @@ Use `ctrl` in place of `super` on Windows and Linux.
 
 ## Settings
 
-**Preferences → Package Settings → Local Keep AI → Settings**
+**Preferences → Package Settings → LocalKeepAI → Settings**
 
 | Setting | Default | Description |
 |---|---|---|
@@ -110,7 +110,9 @@ local_keep_ai/client.py       lk binary discovery + streaming subprocess
 local_keep_ai/commands.py     the seven *Command classes
 Default.sublime-commands      Command Palette entries
 Main.sublime-menu             Tools menu + Preferences → Package Settings
-Default ($platform).sublime-keymap   commented-out binding suggestions
+LocalKeepAI.sublime-settings  the three settings, with defaults
+Default ($platform).sublime-keymap   empty — no bindings are shipped
+Example.sublime-keymap        binding suggestions, never loaded by Sublime
 .python-version               3.8 — selects the modern plugin host
 .gitattributes                export-ignore, so installs stay runtime-only
 ```

@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import threading
 from pathlib import Path
 
@@ -30,8 +31,28 @@ def find_binary():
     raise RuntimeError(
         "Local Keep AI CLI not found.\n"
         "Install: pip install local-keep-ai-cli && lk login\n"
-        'Or set "binary" in Preferences → Package Settings → Local Keep AI → Settings.'
+        'Or set "binary" in Preferences → Package Settings → LocalKeepAI → Settings.'
     )
+
+
+def no_window_kwargs():
+    """subprocess kwargs that stop Windows flashing a console window.
+
+    Sublime Text runs under pythonw.exe, which has no console attached, so every
+    console binary we launch (lk, git) would otherwise pop up its own window for
+    as long as it runs. STARTF_USESHOWWINDOW/SW_HIDE hides the window that would
+    be created; CREATE_NO_WINDOW stops one being created at all. Returns an empty
+    dict off Windows, where none of these constants exist.
+    """
+    if sys.platform != "win32":
+        return {}
+    startupinfo = subprocess.STARTUPINFO()
+    startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    startupinfo.wShowWindow = subprocess.SW_HIDE
+    return {
+        "startupinfo": startupinfo,
+        "creationflags": subprocess.CREATE_NO_WINDOW,
+    }
 
 
 def read_default_model():
@@ -52,7 +73,8 @@ def run_async(args, cwd, on_chunk, on_done=None):
             proc = subprocess.Popen(
                 [binary] + args, cwd=cwd,
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                env=env, text=True, bufsize=1
+                env=env, text=True, bufsize=1,
+                **no_window_kwargs()
             )
             for line in proc.stdout:
                 on_chunk(line.rstrip("\n"))
