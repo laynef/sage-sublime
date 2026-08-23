@@ -59,7 +59,7 @@ def read_default_model():
     cfg_path = Path.home() / ".sage" / "config.json"
     try:
         data = json.loads(cfg_path.read_text())
-        return data.get("default_model") or "cloud:qwen3-coder"
+        return data.get("default_model") or "openrouter:google/gemma-4-31b-it:free"
     except Exception:
         return "cloud:qwen3-coder"
 
@@ -69,7 +69,11 @@ def run_async(args, cwd, on_chunk, on_done=None):
     def _worker():
         try:
             binary = find_binary()
-            env = {**os.environ, "NO_COLOR": "1", "TERM": "dumb"}
+            # LK_TRUST asks the CLI for the confidence line. An ENV VAR, not
+            # the --trust flag: an older `lk` answers an unknown option with
+            # exit 2 and "No such option", breaking every chat rather than
+            # omitting a line.
+            env = {**os.environ, "NO_COLOR": "1", "TERM": "dumb", "LK_TRUST": "1"}
             proc = subprocess.Popen(
                 [binary] + args, cwd=cwd,
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
